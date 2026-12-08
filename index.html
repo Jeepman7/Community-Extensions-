@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Extensions</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #202d40;
+            padding: 45px 35px;
+            border-radius: 18px;
+            text-align: center;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+            border: 1px solid #34465e;
+        }
+
+        h1 {
+            color: #ffd700;
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .intro {
+            color: #cbd5e1;
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .submit-button {
+            display: inline-block;
+            background: #ffd700;
+            color: #172033;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s ease;
+        }
+
+        .submit-button:hover {
+            background: #ffea70;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.25);
+        }
+
+        .extensions-heading {
+            color: white;
+            font-size: 23px;
+            margin-top: 40px;
+            margin-bottom: 18px;
+        }
+
+        .extension-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #293a50;
+            border: 1px solid #40536b;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: left;
+            transition: 0.2s ease;
+        }
+
+        .extension-card:hover {
+            border-color: #ffd700;
+            transform: translateY(-3px);
+        }
+
+        .extension-icon {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+        }
+
+        .extension-info {
+            flex: 1;
+        }
+
+        .extension-info h2 {
+            color: #ffd700;
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .extension-info p {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .creator {
+            display: block;
+            color: #91a4bd;
+            font-size: 12px;
+            margin-bottom: 14px;
+        }
+
+        .copy-button {
+            background: #ffd700;
+            color: #172033;
+            border: none;
+            border-radius: 7px;
+            padding: 10px 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .copy-button:hover {
+            background: #ffea70;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #8293a9;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .extension-card {
+                gap: 12px;
+                padding: 14px;
+            }
+
+            .extension-icon {
+                width: 55px;
+                height: 55px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Community Extensions</h1>
+
+        <p class="intro">
+            Have an extension you'd like to share?
+            Submit your creation and help grow our community!
+        </p>
+
+        <a class="submit-button"
+           href="mailto:karter.whitesell@hotmail.com?subject=Extension%20Submission&body=Extension%20name%3A%0A%0AExtension%20description%3A%0A%0AExtension%20Code%20(Copy%20and%20paste%20from%20your%20forge)%3A%0A%0AUsername%20(GitHub%20and%2For%20CodeTorch)%3A%0A">
+            + Submit an Extension
+        </a>
+
+        <h2 class="extensions-heading">Available Extensions</h2>
+
+        <!-- Encoding Extension -->
+
+        <div class="extension-card">
+
+            <img
+                src="encoding.svg"
+                alt="Encoding Extension Icon"
+                class="extension-icon"
+            >
+
+            <div class="extension-info">
+
+                <h2>Encoding</h2>
+
+                <p>
+                    Encode and decode strings into their unicode
+                    numbers, base 64, or URLs.
+                </p>
+
+                <span class="creator">
+                    Created by -SIPC-
+                </span>
+
+                <button
+                    class="copy-button"
+                    onclick="copyExtensionURL(this)">
+                    Copy URL
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            Community Extensions · Share. Create. Collaborate.
+        </div>
+
+    </div>
+
+    <script>
+        async function copyExtensionURL(button) {
+            const url = "https://extensions.turbowarp.org/encoding.js";
+
+            try {
+                await navigator.clipboard.writeText(url);
+
+                button.textContent = "Copied!";
+
+                setTimeout(() => {
+                    button.textContent = "Copy URL";
+                }, 2000);
+
+            } catch (error) {
+                button.textContent = "Copy failed";
+                console.error("Clipboard error:", error);
+            }
+        }
+    </script>
+
+</body>
+</html>
